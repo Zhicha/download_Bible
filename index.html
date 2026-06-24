@@ -9,8 +9,21 @@
 
     <p>Нажмите кнопку ниже для скачивания EPUB-файла.</p>
 
-    <a href="book.epub" download>
+    <a href="book.epub" id="downloadBtn" download>
         <button>Скачать EPUB</button>
     </a>
+<p>Количество скачиваний: <span id="counter">0</span></p>
+<script>
+const counter = document.getElementById('counter');
+
+let downloads = localStorage.getItem('downloads') || 0;
+counter.textContent = downloads;
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+    downloads++;
+    localStorage.setItem('downloads', downloads);
+    counter.textContent = downloads;
+});
+</script>
 </body>
 </html>
